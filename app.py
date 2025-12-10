@@ -13,11 +13,11 @@ try:
     model = pickle.load(open("flight_rf.pkl", "rb"))
     with open('feature_columns.pkl', 'rb') as f:
         feature_columns = pickle.load(f)
-    print("✅ Model loaded successfully!")
+    print("Model loaded successfully!")
     print(f"Model expects {len(feature_columns)} features")
     print(f"Features: {feature_columns}")
 except Exception as e:
-    print(f"❌ Error loading model: {e}")
+    print(f"Error loading model: {e}")
     model = None
     feature_columns = None
 
@@ -30,7 +30,7 @@ def predict():
     try:
         if model is None:
             return render_template('home.html', 
-                                 prediction_text="❌ Error: Model chưa được train. Vui lòng chạy train_model.py trước!")
+                                 prediction_text=" Error: Model chưa được train. Vui lòng chạy train_model.py trước!")
         
         # Lấy dữ liệu từ form
         dep_time = request.form["Dep_Time"]
